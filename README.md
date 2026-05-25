@@ -6,6 +6,7 @@ A C++20 console project that implements a **hybrid memory management system** fo
 
 - **`HybridArena`** — monotonic bump allocator with virtual-memory reserve/commit
 - **`MemoryPool`** — fixed-size pool allocator with 32-byte aligned slices and an intrusive free list
+- **`DebugHeap`** — Chapter 7 debug allocator with headers, guard markers, and leak bookmarks (`#ifdef` Debug/Release)
 - **`std::pmr::memory_resource`** — modern C++ integration for containers and custom allocators
 
 ---
@@ -22,6 +23,7 @@ ctest --test-dir build --output-on-failure
 
 ```bash
 ./build/hybrid_memory_manager
+./build/debug_heap_demo
 ```
 
 ### Run benchmarks
@@ -58,11 +60,13 @@ Both allocators follow **RAII**:
 |-----------|----------|------------|----------|
 | `HybridArena` | frame / task | `reset()` reclaims all temp data | scratch buffers, PMR vectors/strings, AI/pathfinding temp |
 | `MemoryPool` | object lifetime | O(1) individual `Free()` | bullets, particles, events, fixed-size components |
+| `DebugHeap` | any (tracked) | individual `deallocate()` | development, leak detection, overflow guards |
 
 ```text
 Hybrid Memory Manager
 ├── HybridArena      temporary, monotonic
-└── MemoryPool       long-lived, fixed-size
+├── MemoryPool       long-lived, fixed-size
+└── DebugHeap        development tracking (Debug build only)
 ```
 
 ### Virtual address space reservation

@@ -7,6 +7,15 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(MEMORY_MANAGER_ENABLE_ASAN "Build with AddressSanitizer" OFF)
+option(MEMORY_MANAGER_FORCE_DEBUG "Force debug heap tracking in all build types" OFF)
+
+if(MEMORY_MANAGER_FORCE_DEBUG)
+    add_compile_definitions(MEMORY_MANAGER_DEBUG=1)
+endif()
+
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    add_compile_definitions(_DEBUG)
+endif()
 
 if(MEMORY_MANAGER_ENABLE_ASAN)
     add_compile_options(-fsanitize=address -fno-omit-frame-pointer)
@@ -16,6 +25,7 @@ endif()
 add_library(memory_manager
     src/alignment.cpp
     src/arena_resource.cpp
+    src/debug_heap.cpp
     src/hybrid_arena.cpp
     src/memory_pool.cpp
 )
@@ -99,3 +109,23 @@ enable_testing()
 add_test(NAME arena_tests COMMAND arena_tests)
 add_test(NAME hybrid_arena_tests COMMAND hybrid_arena_tests)
 add_test(NAME memory_pool_tests COMMAND memory_pool_tests)
+
+add_executable(debug_heap_demo
+    examples/debug_heap_demo.cpp
+)
+
+target_link_libraries(debug_heap_demo
+    PRIVATE
+        memory_manager
+)
+
+add_executable(debug_heap_tests
+    tests/debug_heap_tests.cpp
+)
+
+target_link_libraries(debug_heap_tests
+    PRIVATE
+        memory_manager
+)
+
+add_test(NAME debug_heap_tests COMMAND debug_heap_tests)
