@@ -13,13 +13,17 @@ A C++20 console project that implements a **hybrid memory management system** fo
 
 ## Build
 
+Clone the repo, then from the project root:
+
 ```bash
+git clone https://github.com/ahmedabdallah00/C-_Memory_Manager.git
+cd C-_Memory_Manager
 cmake -S . -B build
 cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-### Run the console demo
+### Run demos
 
 ```bash
 ./build/hybrid_memory_manager
@@ -35,7 +39,7 @@ ctest --test-dir build --output-on-failure
 
 The comparison benchmark prints a table for **malloc vs HybridArena vs MemoryPool vs DebugHeap**.
 
-### Optional AddressSanitizer build
+### AddressSanitizer build (optional)
 
 ```bash
 cmake -S . -B build-asan -DMEMORY_MANAGER_ENABLE_ASAN=ON
@@ -126,7 +130,7 @@ Benchmark command:
 ./build/allocation_benchmark
 ```
 
-Environment: **HP OMEN Gaming Laptop 16**, Linux, GCC 13.3.0, **100,000 allocations** of **64 bytes** each.
+Environment: Linux, GCC 13.3.0, **100,000 allocations** of **64 bytes** each (rerun locally — numbers vary by machine).
 
 ### Allocation speed (verified run)
 
@@ -269,38 +273,7 @@ tests/
 
 ---
 
-## Commands (full paths)
-
-Project directory:
-
-```bash
-cd "/home/ahmed/Mentor/C++ For Gamming"
-```
-
-Build and test:
-
-```bash
-cmake -S "/home/ahmed/Mentor/C++ For Gamming" -B "/home/ahmed/Mentor/C++ For Gamming/build"
-cmake --build "/home/ahmed/Mentor/C++ For Gamming/build"
-ctest --test-dir "/home/ahmed/Mentor/C++ For Gamming/build" --output-on-failure
-```
-
-Run demo and benchmark:
-
-```bash
-"/home/ahmed/Mentor/C++ For Gamming/build/hybrid_memory_manager"
-"/home/ahmed/Mentor/C++ For Gamming/build/allocation_benchmark"
-```
-
-AddressSanitizer build:
-
-```bash
-cmake -S "/home/ahmed/Mentor/C++ For Gamming" -B "/home/ahmed/Mentor/C++ For Gamming/build-asan" -DMEMORY_MANAGER_ENABLE_ASAN=ON
-cmake --build "/home/ahmed/Mentor/C++ For Gamming/build-asan"
-ctest --test-dir "/home/ahmed/Mentor/C++ For Gamming/build-asan" --output-on-failure
-```
-
-### Verified console demo output
+### Example console demo output
 
 ```text
 Hybrid Memory Manager Console Demo
