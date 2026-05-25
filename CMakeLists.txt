@@ -78,6 +78,15 @@ target_link_libraries(allocation_benchmark
         memory_manager
 )
 
+add_executable(allocator_comparison_benchmark
+    benchmarks/allocator_comparison_benchmark.cpp
+)
+
+target_link_libraries(allocator_comparison_benchmark
+    PRIVATE
+        memory_manager
+)
+
 add_executable(arena_tests
     tests/arena_tests.cpp
 )
@@ -129,3 +138,14 @@ target_link_libraries(debug_heap_tests
 )
 
 add_test(NAME debug_heap_tests COMMAND debug_heap_tests)
+
+add_executable(allocator_comparison_tests
+    tests/allocator_comparison_tests.cpp
+)
+
+target_link_libraries(allocator_comparison_tests
+    PRIVATE
+        memory_manager
+)
+
+add_test(NAME allocator_comparison_tests COMMAND allocator_comparison_tests)

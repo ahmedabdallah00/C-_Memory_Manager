@@ -30,7 +30,10 @@ ctest --test-dir build --output-on-failure
 
 ```bash
 ./build/allocation_benchmark
+./build/allocator_comparison_benchmark
 ```
+
+The comparison benchmark prints a table for **malloc vs HybridArena vs MemoryPool vs DebugHeap**.
 
 ### Optional AddressSanitizer build
 
@@ -132,6 +135,7 @@ Environment: **HP OMEN Gaming Laptop 16**, Linux, GCC 13.3.0, **100,000 allocati
 | `std::malloc/free` | 14.89 | 1.0x |
 | `HybridArena` bump + `reset()` | 4.87 | **3.1x faster** |
 | `MemoryPool` alloc/free | 13.08 | 1.1x faster |
+| `DebugHeap` alloc/free | slower in Debug (headers/guards) | development only |
 
 Observations:
 
