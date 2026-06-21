@@ -1,0 +1,28 @@
+[package]
+name = "memory_manager"
+version = "0.1.0"
+edition = "2021"
+description = "Rust port of the Hybrid Memory Manager (arena, pool, debug heap)"
+license = "MIT"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_System_Memory",
+    "Win32_System_SystemInformation",
+] }
+
+[features]
+default = []
+force-debug = []
+disable-debug = []
+
+[[example]]
+name = "virtual_memory_manual"
+path = "examples/virtual_memory_manual.rs"
+

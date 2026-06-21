@@ -42,6 +42,17 @@ target_compile_options(memory_manager
         -Wpedantic
 )
 
+add_executable(virtual_memory_manual
+    virtual_memory_manua.cpp
+)
+
+target_compile_options(virtual_memory_manual
+    PRIVATE
+        -Wall
+        -Wextra
+        -Wpedantic
+)
+
 add_executable(hybrid_memory_manager
     examples/hybrid_memory_manager.cpp
 )
